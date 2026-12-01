@@ -1,49 +1,86 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const resultWindow = document.getElementById("result");
-  const plusBtn = document.getElementById("plus-btn");
-  const minusBtn = document.getElementById("minus-btn");
-  const extremeMessageWindow = document.getElementById("extreme-message");
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  let count = 0;
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #2b5876, #4e4376);
+}
 
-  function updateUI() {
-    resultWindow.textContent = count;
+.card {
+  background-color: #ffffff;
+  padding: 30px 35px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  width: 340px;
+}
 
-    // Изменение фона окошка результата в зависимости от знака числа
-    if (count > 0) {
-      resultWindow.style.backgroundColor = "#ffeb3b"; // Жёлтый при положительных
-    } else if (count < 0) {
-      resultWindow.style.backgroundColor = "#4caf50"; // Зелёный при отрицательных
-    } else {
-      resultWindow.style.backgroundColor = "#f44336"; // Красный при нуле
-    }
+.card h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #222222;
+}
 
-    // Блокировка / разблокировка кнопок на экстремальных значениях 10 и -10
-    plusBtn.disabled = count >= 10;
-    minusBtn.disabled = count <= -10;
+.display {
+  width: 140px;
+  height: 80px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 38px;
+  font-weight: bold;
+  color: #111111;
+  background-color: #f44336;
+  border-radius: 8px;
+  border: 1px solid #cccccc;
+}
 
-    // Вывод сообщения в отдельном окне ниже кнопок
-    if (count === 10 || count === -10) {
-      extremeMessageWindow.textContent = "вы достигли экстремального значения";
-    } else {
-      extremeMessageWindow.textContent = "";
-    }
-  }
+.buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
 
-  plusBtn.addEventListener("click", () => {
-    if (count < 10) {
-      count += 1;
-      updateUI();
-    }
-  });
+.btn {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #1d70b8, #3b9ae1);
+  cursor: pointer;
+}
 
-  minusBtn.addEventListener("click", () => {
-    if (count > -10) {
-      count -= 1;
-      updateUI();
-    }
-  });
+.btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
 
-  // Инициализация начального состояния
-  updateUI();
-});
+.btn:disabled {
+  background: linear-gradient(90deg, #999999, #bbbbbb);
+  cursor: not-allowed;
+}
+
+.notice {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #c62828;
+}
